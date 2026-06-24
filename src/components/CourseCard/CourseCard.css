@@ -1,0 +1,95 @@
+.course-card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+.course-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-3px);
+}
+
+/* ─── Image area ─── */
+.course-card__image-wrap {
+  position: relative;
+  background-color: var(--color-gold);
+  height: 210px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Concentric circles via box-shadow trick */
+.course-card__image-wrap::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 28px rgba(255, 255, 255, 0.11),
+    0 0 0 56px rgba(255, 255, 255, 0.09),
+    0 0 0 84px rgba(255, 255, 255, 0.07),
+    0 0 0 112px rgba(255, 255, 255, 0.05),
+    0 0 0 140px rgba(255, 255, 255, 0.03);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.course-card__photo {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* ─── Card body ─── */
+.course-card__body {
+  padding: 14px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+
+.course-card__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.course-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+
+.course-card__price {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.course-card__divider {
+  color: var(--color-border);
+  font-weight: 300;
+}
+
+.course-card__author {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}

@@ -1,0 +1,11 @@
+.category-badge {
+  display: inline-block;
+  inline-size: fit-content;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+  line-height: 1.6;
+}
